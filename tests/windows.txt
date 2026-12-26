@@ -1,0 +1,49 @@
+# The button, the list, every kind of row, with the pointer.
+size 1280 800
+menu
+see Mod Tools
+shot 01-menu
+click Mod Tools
+see Every kind of row
+see Mod Tools example
+point Every kind of row
+wait 0.3
+shot 02-list
+click Every kind of row
+see Words
+wait 0.4
+shot 03-rows-top
+click Bring the sounds as well
+see Changed: sounds off
+click High
+see Changed: quality 1
+drag Brightness=0.8
+see Changed: brightness 1.*
+field Name= [two]
+see Changed: name My maps [[two]
+shot 04-rows-changed
+point Brightness
+wheel 8
+wait 0.8
+click Nuclear Plant
+wait 0.3
+point Hangar
+wait 0.3
+shot 05-rows-bottom
+click Remove
+see Are you sure?
+wait 0.4
+shot 06-ask
+click Cancel
+wait 0.2
+click One that fails
+see That did not work*
+wait 0.4
+shot 07-failed-button
+key escape
+see Every kind of row
+key escape
+wait 1
+see Select Save Slot*
+see Mod Tools
+quit

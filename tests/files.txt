@@ -1,0 +1,59 @@
+# The file picker, a job that runs, one that fails, one that is stopped, one left running while its window is closed.
+size 1280 800
+menu
+click Mod Tools
+click Count the lines of a file
+see No file is chosen.
+click Choose a file
+see Places
+wait 0.5
+click Places
+wait 0.4
+shot 21-picker-places
+field Go to=../files
+key enter
+see plain.txt
+not picture.png
+wait 0.4
+shot 22-picker-files
+click plain.txt
+see Count its lines
+click Count its lines
+see Line 1*
+wait 1.5
+shot 23-job-running
+click Back
+see Every kind of row
+see Line *
+wait 0.3
+shot 24-list-with-job
+click Count the lines of a file
+see 15 plain.txt has 40 lines*
+not Stop
+wait 0.3
+shot 25-job-done
+click Choose a file
+see empty.txt
+click empty.txt
+wait 0.3
+click Count its lines
+see 10 empty.txt is empty*
+wait 0.3
+shot 26-job-failed
+click Choose a file
+click not text.txt
+wait 0.3
+click Count its lines
+see 10 It stopped with an error*
+wait 0.3
+shot 27-job-error
+click Choose a file
+click [[ [[odd] name*
+wait 0.3
+click Count its lines
+see Line 1*
+click Stop
+see Stopped.
+wait 0.3
+shot 28-job-stopped
+quit

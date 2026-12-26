@@ -1,0 +1,50 @@
+# Tools that are broken, other sizes of the window, a window over the game being played, and a job
+# that is still running when the game is closed.
+size 1280 800
+menu
+click Mod Tools
+see A mod with broken tools
+wait 0.3
+shot 30-list-broken
+click No such class
+see This tool is not loaded.*
+click Not a window
+see This tool could not be opened*
+click Fails when it is made
+see This tool failed.*
+wait 0.3
+shot 31-broken-window
+key escape
+click Every kind of row
+wait 0.3
+size 800 600
+shot 32-size-800
+size 640 480
+shot 33-size-640
+size 1920 1000
+shot 34-size-1920
+size 1280 800
+key escape
+key escape
+wait 0.5
+click New Game
+click Play
+wait 12
+shot 37-playing
+open modtoolsexample.CountWindow
+see No file is chosen.
+wait 0.3
+shot 38-over-the-game
+click Choose a file
+see Places
+click Places
+field Go to=../files
+key enter
+click plain.txt
+click Count its lines
+see Line 1*
+wait 0.3
+key escape
+wait 1
+shot 39-playing-again
+quit

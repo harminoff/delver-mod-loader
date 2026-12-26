@@ -2,3 +2,5 @@ build/
 dist/
 test/
 *.class
+item/java/harminoff/
+item/*.jar
