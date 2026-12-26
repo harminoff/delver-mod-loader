@@ -1,0 +1,16 @@
+{
+  "tools": [
+    {
+      "name": "Every kind of row",
+      "about": "Shows each thing a tool's window can be made of.",
+      "window": "modtoolsexample.RowsWindow",
+      "order": 10
+    },
+    {
+      "name": "Count the lines of a file",
+      "about": "Chooses a file inside the game and reads it in a job of its own.",
+      "window": "modtoolsexample.CountWindow",
+      "order": 20
+    }
+  ]
+}

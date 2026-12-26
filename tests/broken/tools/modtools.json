@@ -1,0 +1,7 @@
+{
+    "tools": [
+        { "name": "No such class", "about": "Its class is not there.", "window": "modtoolsbroken.NotThere" },
+        { "name": "Not a window", "about": "Its class is no window.", "window": "java.lang.Object" },
+        { "name": "Fails when it is made", "about": "build() throws.", "window": "modtoolsbroken.BrokenWindow" }
+    ]
+}

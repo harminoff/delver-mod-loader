@@ -1,0 +1,18 @@
+# The button beside those of other mods: .\tools\make-test-copy.ps1 -With 3848328436,3855135530,3857804938 first.
+size 1280 800
+menu
+see Mod Tools
+wait 1
+shot 40-beside-other-mods
+click New Game
+wait 0.5
+shot 41-beside-with-play
+click Mod Tools
+see Every kind of row
+key escape
+see Mod Tools
+wait 0.3
+size 1920 1000
+wait 0.5
+shot 42-beside-wide
+quit

@@ -1,0 +1,68 @@
+# The same with a controller, and then the keys: nothing here is done with the pointer.
+size 1280 800
+menu
+see Mod Tools
+pad down 5
+wait 0.2
+shot 10-pad-menu
+pad a
+see Every kind of row
+wait 0.4
+shot 11-pad-list
+pad a
+see Words
+wait 0.3
+shot 12-pad-rows
+pad a
+see Changed: sounds off
+pad down
+pad left
+see Changed: quality 1
+pad down
+pad right 4
+see Changed: brightness 1.*
+pad down
+wait 0.3
+shot 13-pad-field
+pad a
+see Done
+wait 0.3
+shot 14-letters
+pad a
+pad right
+pad down 4
+pad a
+wait 0.2
+shot 15-letters-second
+see My maps1_
+pad a
+see abc
+wait 0.2
+shot 15-letters-third
+pad down
+pad right
+wait 0.1
+pad a
+see Changed: name My maps1
+wait 0.2
+pad down
+pad right
+wait 0.3
+shot 16-pad-in-list
+pad down 3
+wait 0.3
+shot 17-pad-lower
+pad b
+see Every kind of row
+see Count the lines of a file
+key down
+key enter
+see Choose a file
+wait 0.3
+shot 18-keys-count
+key escape
+see Every kind of row
+key escape
+see Select Save Slot*
+see Mod Tools
+quit
