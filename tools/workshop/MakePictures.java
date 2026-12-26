@@ -34,9 +34,9 @@ public final class MakePictures {
         ring(g, 764, 575, 286, 70);
         g.dispose();
         ImageIO.write(captioned(pointed, "It worked: the main menu has a Mod Tools button"), "png", new File(pictures, "screenshot-2-mod-tools-button.png"));
-        ImageIO.write(captioned(ImageIO.read(new File(from, "page-list.png")), "The tools of all your mods, in one list (here: an example mod's)"), "png",
+        ImageIO.write(captioned(ImageIO.read(new File(from, "page-list.png")), "The tools of all your mods, in one list"), "png",
                 new File(pictures, "screenshot-3-mod-tools.png"));
-        ImageIO.write(captioned(ImageIO.read(new File(from, "page-rows.png")), "A tool opens inside the game, for mouse, keyboard or controller (an example)"), "png",
+        ImageIO.write(captioned(ImageIO.read(new File(from, "page-rows.png")), "A tool opens inside the game, for mouse, keyboard or controller"), "png",
                 new File(pictures, "screenshot-4-a-tool.png"));
         preview(menu, new File(to, "modPreview.png"));
     }
