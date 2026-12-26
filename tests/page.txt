@@ -1,0 +1,14 @@
+# The game's side of the Workshop page's pictures (tools\workshop\MakePictures.java makes them from these). No path and no
+# name from this PC may be in them. After make-test-copy.ps1 -NoBroken.
+size 1280 720
+menu
+see Mod Tools
+wait 1
+shot page-menu
+click Mod Tools
+wait 0.4
+shot page-list
+click Every kind of row
+wait 0.4
+shot page-rows
+quit

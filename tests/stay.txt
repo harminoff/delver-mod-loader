@@ -1,0 +1,5 @@
+# The game is running for a while (tools\test-installers.ps1).
+menu
+see Mod Tools
+wait 40
+quit

@@ -1,0 +1,61 @@
+;; The Steam Workshop page of Harminoff's Mod Loader, in Steam's BBCode. tools\upload-workshop.ps1 sends it as the
+;; item's description. Lines starting with ";;" (like these) are notes for whoever edits this file: they are
+;; never sent. {ITEM_ID} is replaced with the Workshop item's id. Steam takes under 8000 bytes.
+;; Keep workshop\README.txt in step with it.
+[h1]Harminoff's Mod Loader[/h1]
+
+Some Delver mods are more than pictures and levels: they are code, and add things the game can't do by itself. Delver 1.08 has a place for a mod loader but comes without one, so on their own those mods do nothing. This is the loader.
+
+You set it up [b]once[/b], with a double-click. After that you start Delver from Steam as you always do: no launch options, no other program.
+
+[b]Subscribing is not enough:[/b] do the few steps below as well.
+
+[h2]Setting it up on Windows[/h2]
+[olist]
+[*][b]Subscribe[/b] to this item, and let Steam download it. Close Delver if it is running.
+[*]In Steam, right-click [b]Delver[/b] in your library, then [i]Manage > Browse local files[/i]. Delver's folder opens.
+[*]In the bar at the top of that window, click [b]steamapps[/b]. Then open these folders, one inside the other: [b]workshop[/b], [b]content[/b], [b]249630[/b], [b]{ITEM_ID}[/b].
+[*]Double-click [b]Install[/b] (Windows may show it as Install.cmd). A small black window says [b]INSTALLED[/b]. Press any key to close it.
+[/olist]
+Start Delver from Steam. The main menu has a [b]Mod Tools[/b] button now: that is how you can tell it worked.
+
+You need not do it again, not even after an update of Delver or of a mod. It finds Delver by itself, on whichever drive your Steam library is. If it says NOT INSTALLED, it also says why, and what to do.
+
+[h2]Setting it up on a Steam Deck, or another Linux[/h2]
+[b]Not tried on a real Deck yet:[/b] tell us how it goes.
+[olist]
+[*]Subscribe to this item.
+[*]Right-click Delver (or its cog), [i]Properties > Compatibility[/i], tick [i]Force the use of a specific Steam Play compatibility tool[/i] and choose the newest numbered Proton. Let Steam download what it wants to. The mods need the Windows Delver, which this gives you.
+[*]In Desktop Mode, open [b]Konsole[/b], paste this line and press Enter:
+[/olist]
+[code]bash ~/.local/share/Steam/steamapps/workshop/content/249630/{ITEM_ID}/install.sh[/code]
+If Delver is on a memory card, open the card in the file manager, go to [i]steamapps/workshop/content/249630/{ITEM_ID}[/i], right-click an empty spot there and choose [i]Open Terminal Here[/i], then type [b]bash install.sh[/b]
+
+Then go back to Gaming Mode and press Play.
+
+[h2]Mod Tools[/h2]
+The [b]Mod Tools[/b] button on the main menu opens a list of the tools that came with your mods: windows to bring files into the game, make things or change settings, all inside Delver. They work with a mouse, the keyboard or a controller. The list is empty until you have a mod with a tool in it.
+
+[h2]Which mods need it?[/h2]
+Mods that are code say so on their page, and Steam lists this item under [b]Required items[/b] there. Mods with only pictures, sounds, monsters or levels do not need it, and it does nothing to them.
+
+[b]You have an older loader already?[/b] Some mods came with a setup of their own, by a line in Delver's launch options. That goes on working, beside this one too: nothing starts twice. Whether that line can go is on that mod's own page.
+
+[h2]What it changes[/h2]
+Two small files are put in Delver's folder: [i]HarminoffModLoader.jar[/i] and [i]delver.l4j.ini[/i]. None of the game's own files is touched, nor your saves. If delver.l4j.ini is there already, one line is added to it and the rest is kept.
+
+[b]Get only mods you trust.[/b] A code mod can do whatever the game can do on your PC. That is so for every code mod, with this loader or another.
+
+[h2]Uninstalling[/h2]
+[b]First: is there a line in Delver's launch options?[/b] (Right-click Delver > [i]Properties > General[/i].) If it is from one of the older mod setups, take it out [b]BEFORE[/b] you unsubscribe from the mod it names. Otherwise Delver will not start from Steam: the line names a file that is no longer there.
+[olist]
+[*]Open this item's folder as above, and double-click [b]Uninstall[/b] (on Linux: [i]bash uninstall.sh[/i]). It says REMOVED. Do this before you unsubscribe, as the file goes with the item.
+[*]Unsubscribe.
+[/olist]
+Unsubscribed already? In Delver's folder, delete [i]delver.l4j.ini[/i] first, then [i]HarminoffModLoader.jar[/i]. (If you had put lines of your own in that ini, take out only the one with HarminoffModLoader.) With the ini there and the jar gone, Delver does not start.
+
+[h2]If something is wrong[/h2]
+[list]
+[*][b]No Mod Tools button:[/b] see that this item is switched on in Delver's [i]Mods[/i] menu, and that you did the steps above.
+[*][b]A mod does nothing:[/b] [i]modloader-log.txt[/i] in Delver's folder says which mods were started, and what went wrong. [i]modtools-log.txt[/i] is the same for tools. Send us both.
+[/list]
