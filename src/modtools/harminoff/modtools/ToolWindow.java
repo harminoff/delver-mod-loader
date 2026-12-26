@@ -451,7 +451,8 @@ public abstract class ToolWindow extends WindowOverlay {
         } else if (byKeys && spots.size > 0) {
             now = spots.first();
         }
-        if (now != null) choose(now, !top || rows.isEmpty());
+        // With the mouse the window stays where it was scrolled to: only the keys need their row in view.
+        if (now != null) choose(now, byKeys && (!top || rows.isEmpty()));
         if (typing != null) {
             for (Spot spot : spots) {
                 if (!spot.key.equals(typing) || !(spot.actor instanceof TextField)) continue;
