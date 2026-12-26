@@ -1,0 +1,2 @@
+;; The change notes tools\upload-workshop.ps1 sends with the next upload. Lines starting with ";;" are not sent.
+1.0.0: the first release.

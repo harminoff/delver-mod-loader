@@ -4,10 +4,12 @@
 #
 #   .\tools\make-test-copy.ps1
 #   .\tools\make-test-copy.ps1 -With 3848328436,3855135530     (copies of those Workshop items too, from this PC)
+#   .\tools\make-test-copy.ps1 -NoBroken                       (without the mods whose tools are broken: for pictures)
 param(
     [string[]]$With = @(),
     [string]$GameDir = "C:\Program Files (x86)\Steam\steamapps\common\Delver",
-    [string]$Copy
+    [string]$Copy,
+    [switch]$NoBroken
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
@@ -34,6 +36,7 @@ New-Item -ItemType Directory -Force $mods | Out-Null
 Copy-Item -Recurse (Join-Path $root 'item') (Join-Path $mods 'HarminoffModLoader')
 foreach ($made in @{ from = 'example\ModToolsExample'; to = 'ModToolsExample' }, @{ from = 'tests\driver'; to = 'ModToolsDriver' },
         @{ from = 'tests\broken'; to = 'ModToolsBroken' }, @{ from = 'tests\unreadable'; to = 'ModToolsUnreadable' }) {
+    if ($NoBroken -and $made.to -in 'ModToolsBroken', 'ModToolsUnreadable') { continue }
     $from = Join-Path $root $made.from
     $java = Join-Path $mods "$($made.to)\java"
     New-Item -ItemType Directory -Force $java | Out-Null

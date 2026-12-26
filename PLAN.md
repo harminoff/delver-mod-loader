@@ -40,6 +40,10 @@ own untouched `delver.jar`. With the older loader patched into `delver.jar` as w
 - If the ini is there and the jar is not, Java does not start and neither does the game. So: the jar goes in first and
   the ini last; uninstalling takes the ini line out first and the jar last.
 - An ini that is already there is not ours to throw away: add our line, keep the others.
+- **How another program knows it is in**: Delver's folder has a `delver.l4j.ini` with a line that, without its quotes, starts with
+  `-javaagent:` and names a jar that is there and holds `delvermods/loader/Loader.class`. The line we write is
+  `-javaagent:"%EXEDIR%\HarminoffModLoader.jar"`; `%EXEDIR%` is Delver's folder. Go by the class in the jar, not the jar's name.
+  This shape stays. (Expeditions' `GameFolder.agentIn` reads it so.) A mod that is running has no need to ask: code mods are on.
 - Under Proton the same `delver.exe` runs, so the same two files should do. Not tried yet: the user will try it on their Deck.
 - The native Linux Delver has no `delver.exe`: `install.sh` says to force Proton when there is none.
 

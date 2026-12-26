@@ -78,6 +78,9 @@ Gdx.app.postRunnable(() -> {
 });
 ```
 
+A setup program outside the game, which must leave `delver.jar` alone when the loader is in, looks in Delver's folder: `PLAN.md`,
+under "How the loader gets in", has what to look for.
+
 To open a tool from a button of your own menu, put the call in a class of its own, and call it only when that look has
 succeeded: `new ImportWindow().open()`.
 

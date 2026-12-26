@@ -1,0 +1,4 @@
+# The game starts, with its code mods, and ends again (tools\test-installers.ps1).
+menu
+see Mod Tools
+quit

@@ -1,6 +1,6 @@
 # Compiles Harminoff's Mod Loader against the game's own untouched jar, and makes:
 #   item\java\harminoff\modtools   Mod Tools, the code mod in the Workshop item (item\java\main.txt starts it)
-#   item\HarminoffModLoader.jar    what Install puts in Delver's folder: the code mod loader, as a Java agent
+#   item\HarminoffModLoader.jar    what goes in Delver's folder: the code mod loader, as a Java agent, and the installer
 #   build\modtools.jar             the same Mod Tools classes in one file, for another mod to compile against
 #
 #   .\tools\build.ps1
@@ -36,7 +36,7 @@ if ($loader -ne 'D1E914907301C05957051F886B2DE7C0C920F5340A2CE8DD0C8B517F95AA954
 }
 
 $manifest = Join-Path $build 'agent.mf'
-[IO.File]::WriteAllText($manifest, "Premain-Class: harminoff.loader.Agent`nImplementation-Title: Harminoff's Mod Loader`n")
+[IO.File]::WriteAllText($manifest, "Premain-Class: harminoff.loader.Agent`nMain-Class: harminoff.loader.Installer`nImplementation-Title: Harminoff's Mod Loader`n")
 $agent = Join-Path $root 'item\HarminoffModLoader.jar'
 & jar --create --file $agent --manifest $manifest -C $classes .
 if ($LASTEXITCODE -ne 0) { throw "jar failed with exit code $LASTEXITCODE" }
