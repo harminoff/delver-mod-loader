@@ -1,2 +1,2 @@
 ;; The change notes tools\upload-workshop.ps1 sends with the next upload. Lines starting with ";;" are not sent.
-1.0.1: with the mouse, a tool's window stays where you scrolled it to when you change something in it. You need do nothing: Steam updates it.
+1.0.1: the Mod Tools button is in view on every screen (with Delver HD or Delver Multiplayer on, it could be past the bottom of a wide one). With the mouse, a tool's window stays where you scrolled it to when you change something in it. You need do nothing: Steam updates it.

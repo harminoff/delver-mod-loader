@@ -5,7 +5,6 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Cell;
 import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
@@ -51,12 +50,15 @@ final class MenuButton {
     }
 
     private static void onMenu(MainMenuScreen screen) throws Exception {
+        if (rowField == null) {
+            rowField = MainMenuScreen.class.getDeclaredField("buttonTable");
+            rowField.setAccessible(true);
+        }
+        Table now = (Table) rowField.get(screen);
+        // Under the row it stands by itself, so it has to go when the row does.
+        if (below && button != null && (now != row || row.getStage() == null)) button.remove();
         if (screen != on || button == null || button.getStage() == null) {
-            if (rowField == null) {
-                rowField = MainMenuScreen.class.getDeclaredField("buttonTable");
-                rowField.setAccessible(true);
-            }
-            row = (Table) rowField.get(screen);
+            row = now;
             // Not built yet, or put away while the menu asks something.
             if (row == null || row.getChildren().size == 0 || row.getStage() == null) return;
             button = new TextButton(" Mod Tools ", Look.button(false));
@@ -76,20 +78,34 @@ final class MenuButton {
             if (!told) ModTools.log("the Mod Tools button is on the main menu");
             told = true;
         }
+        if (below) placeUnder();
         if (below || row.getStage() == null || row.getPrefWidth() == judged) return;
         // Something was added to the row, by us or by another mod: does it still fit?
         judged = row.getPrefWidth();
         if (!(row.getParent() instanceof Table) || !clashes((Table) row.getParent())) return;
-        Cell<?> free = null;   // the game leaves one under the row
-        for (Cell<?> cell : ((Table) row.getParent()).getCells()) if (cell.getActor() == null) free = cell;
-        if (free == null) return;
         button.remove();
         row.pack();
-        Table line = new Table();
-        line.add(button).height(20f);
-        free.setActor(line).align(Align.topRight).padTop(2f);
+        row.getStage().addActor(button);
+        button.setSize(button.getPrefWidth(), 20f);
         below = true;
+        placeUnder();
         ModTools.log("the main menu's row of buttons is full: Mod Tools is on the line under it");
+    }
+
+    /**
+     * Right under the row, its end under the row's, and clear of the Discord button and of the screen's edges. The spare
+     * place the game's own table has there is too low: on a screen of 16 to 9 it is past the bottom.
+     */
+    private static void placeUnder() {
+        Stage stage = row.getStage();
+        if (stage == null) return;
+        ((Table) row.getParent()).validate();
+        row.localToStageCoordinates(AT.set(0f, 0f));
+        float right = Math.min(AT.x + row.getWidth(), stage.getWidth() - 2f), y = Math.max(2f, AT.y - button.getHeight() - 3f);
+        for (Actor beside : stage.getRoot().getChildren()) {
+            if (beside instanceof ImageButton && beside.isVisible() && beside.getX() > stage.getWidth() / 2f) right = Math.min(right, beside.getX() - 4f);
+        }
+        button.setPosition(Math.max(2f, Math.round(right - button.getWidth())), Math.round(y));
     }
 
     /** Whether the row runs off the screen or into what stands beside it: the Discord button, the version number. */

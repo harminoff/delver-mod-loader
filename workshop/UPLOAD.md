@@ -48,4 +48,6 @@ they installed, until they run `Install.cmd` again: change the loader itself onl
 java tools\workshop\MakePictures.java test\shots workshop
 ```
 
+Pictures 3 and 4 on the page now are of a game with our real mods in it (Mod Tools' list, and Diorama's settings), taken the same way.
+
 They are to show no folder, user or account name from the PC they are made on: look at each before committing.
