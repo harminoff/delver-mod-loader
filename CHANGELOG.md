@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-26)
+
+- A tool's window no longer jumps back to a row chosen earlier with the keys when something in it is changed with the mouse.
+
 ## 1.0.0 (2026-12-26)
 
 The first release.
