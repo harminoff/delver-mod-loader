@@ -31,7 +31,7 @@ $dll = "C:\Program Files (x86)\Steam\steamapps\common\Balatro\steam_api64.dll"  
 ```
 
 `-Needs` is the loader's id; left out, it is read from `item\modInfo.json`. `-Remove` takes the requirement away again.
-Do it for an item once its own new version is up. The items are listed in `PLAN.md`; **not** Expeditions (3857804938) yet.
+Do it for an item once its own new version is up. The items are listed in `docs\DESIGN.md`; **not** Expeditions (3857804938) yet.
 
 ## Updating
 

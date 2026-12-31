@@ -100,7 +100,7 @@ try {
         if ((ClassVersion $memory.ToArray()) -gt 52) { $problems.Add("the jar's $($entry.FullName) is not a Java 8 class") }
     }
 } finally { $zip.Dispose() }
-# The first is how the other mods' setups know that a loader is in (PLAN.md).
+# The first is how the other mods' setups know that a loader is in (docs\DESIGN.md).
 foreach ($must in 'delvermods/loader/Loader.class', 'harminoff/loader/Agent.class', 'harminoff/loader/Installer.class') { if ($inJar -cnotcontains $must) { $problems.Add("the jar lacks $must") } }
 
 # Bash needs LF alone, cmd both.
