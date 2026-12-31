@@ -1,25 +1,63 @@
 # Harminoff's Mod Loader
 
 Lets [Delver](https://store.steampowered.com/app/249630/Delver/) 1.08 run mods that are code, and puts their tools inside the
-game, under one Mod Tools button. Delver HD, Delver Multiplayer, Doom Delver, Delver Diorama and Delver: Expeditions need it.
+game, under one **Mod Tools** button. It changes none of the game's own files.
+[On the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3863781492).
 
-`PLAN.md` says what it is to be and how the mods use it.
+![Mod Tools on Delver's main menu](workshop/screenshots/screenshot-3-mod-tools.png)
 
-`API.md` is for mods: how to put a tool behind the Mod Tools button.
+## Installing it
 
-## Building and testing
+1. Subscribe to [the Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3863781492).
+2. On Windows: in Steam, right-click Delver > Manage > Browse local files. Click `steamapps` in the address bar, open
+   `workshop > content > 249630 > 3863781492` and double-click `Install.cmd`.
+   On a Steam Deck (not tried on one yet): in Delver's Properties > Compatibility, force the current stable Proton. Then, in Desktop
+   Mode, paste in Konsole: `bash ~/.local/share/Steam/steamapps/workshop/content/249630/3863781492/install.sh`
+3. Press Play in Steam. The main menu has a **Mod Tools** button.
 
-With a JDK of 9 or later on the path, and Delver installed (its files are only read; `-GameDir` says where, if not in the usual place):
+`Uninstall.cmd` (or `uninstall.sh`), beside the installer, takes it out again.
 
-    .\tools\build.ps1                    makes item\java, item\HarminoffModLoader.jar and build\modtools.jar
-    .\tools\make-test-copy.ps1           the same, and a throwaway copy of the game in test\game
-    .\tools\run-test.ps1 windows         plays tests\windows.txt in the copy, with pictures in test\shots
+**Code mods are not sandboxed.** A mod with a `java` folder can do on your PC whatever the game can. Switch on only those you trust.
 
-The scripts are `windows`, `controller`, `files`, `more` and `beside` (the last wants
-`make-test-copy.ps1 -With 3848328436,3855135530,3857804938`: other mods' buttons beside ours).
+## Making a mod for it
 
-    .\tools\test-installers.ps1          tries the installers on a throwaway Steam library, and starts Delver there by delver.exe
+- A mod's classes go in its `java` folder, compiled for Java 8, and `java/main.txt` names the class to start.
+- To put a tool behind the Mod Tools button (windows, a file picker, long jobs with a progress bar), read [API.md](API.md).
+  [example/ModToolsExample](example/ModToolsExample) is a small mod that does it.
 
-`item\Install.cmd` and the other three installers find Delver from the Workshop item's own place, or are given its folder.
-`workshop\UPLOAD.md` is about the Workshop: uploading, required items and the page's pictures. `CLAUDE.md` is for whoever
-works on this next.
+## Building it
+
+You need Windows, Delver 1.08 and a JDK of 9 or later on the path. Scripts look for Delver in `C:\Program Files (x86)\Steam\steamapps\common\Delver`, and take `-GameDir` for anywhere else. The game's own files are only read.
+
+```powershell
+.\tools\build.ps1               # item\java, item\HarminoffModLoader.jar and build\modtools.jar
+.\tools\make-test-copy.ps1      # the same, and a throwaway copy of the game in test\game
+.\tools\run-test.ps1 windows    # plays tests\windows.txt in that copy; pictures in test\shots
+.\tools\test-installers.ps1     # tries the installers on a throwaway Steam library (four minutes)
+```
+
+## Where to read on
+
+| | |
+|---|---|
+| [AGENTS.md](AGENTS.md) | For whoever changes this code, person or AI agent: the parts, the rules, how to test |
+| [API.md](API.md) | For other mods: tools behind the Mod Tools button |
+| [docs/DESIGN.md](docs/DESIGN.md) | How the loader gets into the game, and what must stay true for players who have it |
+| [workshop/UPLOAD.md](workshop/UPLOAD.md) | Putting a new version on the Workshop |
+| [CHANGELOG.md](CHANGELOG.md) | What changed |
+
+## The other Delver mods
+
+| Repository | What it is |
+|---|---|
+| [delver-texture-mods](https://github.com/harminoff/delver-texture-mods) | Delver HD: light, water, lava and solid things; Minecraft packs made into Delver ones. |
+| [delver-multiplayer](https://github.com/harminoff/delver-multiplayer) | Co-op. |
+| [doom-delver](https://github.com/harminoff/doom-delver) | Doom maps, converted and played in Delver. |
+| [DelverDiorama](https://github.com/harminoff/DelverDiorama) | Delver seen from above, in 2.5D. |
+| [delver-floors](https://github.com/harminoff/delver-floors) | Delver: Expeditions: an outdoor adventure, and dungeons of stacked floors. |
+
+## Licence
+
+There is no open-source licence on this repository yet, so ordinary copyright applies: read it, build it and play it, but ask before
+putting any of it in something you publish. Delver is by Priority Interrupt; this is an unofficial fan mod, and needs your own copy
+of the game. No game code is in here.
